@@ -1,0 +1,104 @@
+.gallery {
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+
+    perspective: 1500px;
+}
+
+.gallery__set {
+    transform-style: preserve-3d;
+    height: 100vh;
+}
+
+.gallery__frame {
+    position: absolute;
+    width: 100vw;
+    height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: $transition, opacity 750ms ease;
+    will-change: transform; // the browser must use more hardware resources, so page will haven`t freeze
+    transform-style: preserve-3d; // for clear text
+}
+
+.frame__title {
+    width: min-content;
+    text-align: center;
+    font-size: calc($index * 3.3);
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.frame__title-gif {
+    max-width: 80vw;
+    max-height: 80vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    transform: translateX(-40px);
+}
+
+// frame--bg - next frame won`t see clear
+.frame--bg {
+    background-color: rgb(0 0 0 / .78);
+    background-size: cover;
+}
+
+.frame__subtitle {
+    margin-bottom: 3vh;
+
+    width: min-content;
+    font-size: calc($index * 2.3);
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    text-shadow: 0 0 20px rgba(0, 0, 0, 0.9), 0 0 10px rgba(0, 0, 0, 0.8);
+}
+
+.frame__text {
+    max-width: 35vw;
+
+    text-shadow: 0 0 15px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.8);
+}
+
+.frame__sticker {
+    position: fixed;
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.frame__sticker--bottom {
+    bottom: 8vh;
+    right: 8vw;
+}
+
+.frame__sticker--top {
+    top: 15vh;
+    right: 5vw;
+    width: 100px;
+    height: 100px;
+}
+
+.soundbutton {
+    position: fixed;
+    bottom: 5vh;
+    right: 5vw;
+    cursor: pointer;
+    width: 24px;
+    transition: .25s ease;
+}
+
+.soundbutton.paused {
+    opacity: .25;
+}

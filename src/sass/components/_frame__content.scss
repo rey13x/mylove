@@ -1,0 +1,17 @@
+.frame__content--right>* {
+    position: relative;
+    left: 20vw;
+
+    @include min-max-mobile {
+        left: 0;
+    }
+}
+
+.frame__content--left>* {
+    position: relative;
+    right: 20vw;
+
+    @include min-max-mobile {
+        right: 0;
+    }
+}
